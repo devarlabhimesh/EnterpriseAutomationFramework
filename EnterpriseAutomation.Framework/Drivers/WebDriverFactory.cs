@@ -29,7 +29,7 @@ namespace EnterpriseAutomation.Framework.Drivers
                 _ => throw new InvalidOperationException("Unsupported options")
             };
         }
-        public ChromeOptions BuildChrome(bool headless = false)
+        private static ChromeOptions BuildChrome(bool headless = false)
         {
             var options = new ChromeOptions();
             options.AddArgument("--start-maximized");
@@ -39,7 +39,7 @@ namespace EnterpriseAutomation.Framework.Drivers
             }
             return options;
         }
-        public EdgeOptions BuildEdge(bool headless = false)
+        private static EdgeOptions BuildEdge(bool headless = false)
         {
             var options = new EdgeOptions();
             options.AddArgument("--start-maximized");
@@ -49,7 +49,7 @@ namespace EnterpriseAutomation.Framework.Drivers
             }
             return options;
         }
-        public FirefoxOptions BuildFirefox(bool headless = false)
+        private static FirefoxOptions BuildFirefox(bool headless = false)
         {
             var options = new FirefoxOptions();
             options.AddArgument("--start-maximized");

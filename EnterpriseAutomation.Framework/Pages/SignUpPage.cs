@@ -6,7 +6,7 @@ using System.Text;
 
 namespace EnterpriseAutomation.Framework.Pages
 {
-    public class SignUpPage(IWebDriver driver)
+    public class SignUpPage(IWebDriver driver) : BasePage(driver)
     {
         private readonly WebDriverWait _wait = new(driver, TimeSpan.FromSeconds(10));
         private static readonly By UsernameInput = By.Name("username");
@@ -16,15 +16,15 @@ namespace EnterpriseAutomation.Framework.Pages
 
         public void Open(string baseUrl)
         {
-            driver.Navigate().GoToUrl(new Uri(new Uri(baseUrl), "register"));
+            Visit(baseUrl, "register");
         }
 
         public void SignUp(string username, string email, string password)
         {
-            _wait.Until(d => d.FindElement(UsernameInput)).SendKeys(username);
-            driver.FindElement(EmailInput).SendKeys(email);
-            driver.FindElement(PasswordInput).SendKeys(password);
-            driver.FindElement(SignUpButton).Click();
+            EnterText(UsernameInput, username);
+            EnterText(EmailInput, email);
+            EnterText(PasswordInput, password);
+            Click(SignUpButton);
         }
     }
 }

@@ -17,6 +17,17 @@ namespace EnterpriseAutomation.Tests.Tests.UI
         {
             _driver = new WebDriverFactory().Create(_settings.Browser,_settings.Headless, _settings.RemoteUrl);
         }
+        private void SignIn()
+        {
+            Assert.That(_settings.UserEmail, Is.Not.Null.And.Not.Empty, "UserEmail is not configured");
+            Assert.That(_settings.UserPassword, Is.Not.Null.And.Not.Empty, "UserPassword is not configured");
+
+            var login = new LoginPage(_driver!);
+            login.open(_settings.BaseUrl);
+            login.SignIn(_settings.UserEmail!, _settings.UserPassword!);
+
+            Assert.That(new HomePage(_driver!).IsSignedIn, Is.True, "Sign-in failed");
+        }
 
         [Test]
         public void HomePage_WhenOpened_ShowsBrand()
@@ -61,6 +72,19 @@ namespace EnterpriseAutomation.Tests.Tests.UI
             login.SignIn(email, password);
 
             Assert.That(home.IsSignedIn, Is.True, "Login failed");
+        }
+
+        [Test]
+        public void PublishArticle_WhenSignedIn_ShowsTitle()
+        {
+            SignIn();
+
+            var editor = new NewArticlePage(_driver!);
+            editor.Open(_settings.BaseUrl);
+            var title = $"Test article";
+            editor.CreateArticle(title, "A description", "The body", "automation");
+
+            Assert.That(new ArticlePage(_driver!).GetTitle(), Is.EqualTo(title));
         }
 
         [TearDown]

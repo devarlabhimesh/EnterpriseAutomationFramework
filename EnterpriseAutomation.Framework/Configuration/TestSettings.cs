@@ -9,11 +9,14 @@ namespace EnterpriseAutomation.Framework.Configuration
         public bool Headless { get; init; }
         public BrowserType Browser { get; init; } = BrowserType.Chrome;
         public string RemoteUrl { get; init; }
+        public string? UserEmail { get; init; }
+        public string? UserPassword { get; init; }
         public static TestSettings Load()
         {
             var settings = new ConfigurationBuilder()
                 .SetBasePath(AppContext.BaseDirectory)
                 .AddJsonFile("appsettings.json")
+                .AddJsonFile("appsettings.Local.json",optional: true)
                 .AddEnvironmentVariables("CONDUIT_")
                 .Build()
                 .Get<TestSettings>();
