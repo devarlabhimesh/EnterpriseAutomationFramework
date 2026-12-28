@@ -1,6 +1,7 @@
 ﻿using EnterpriseAutomation.Framework.Drivers;
 using EnterpriseAutomation.Framework.Pages;
 using EnterpriseAutomation.Framework.Configuration;
+using EnterpriseAutomation.Framework.Workflows;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Support.UI;
 
@@ -16,17 +17,6 @@ namespace EnterpriseAutomation.Tests.Tests.UI
         public void Setup()
         {
             _driver = new WebDriverFactory().Create(_settings.Browser,_settings.Headless, _settings.RemoteUrl);
-        }
-        private void SignIn()
-        {
-            Assert.That(_settings.UserEmail, Is.Not.Null.And.Not.Empty, "UserEmail is not configured");
-            Assert.That(_settings.UserPassword, Is.Not.Null.And.Not.Empty, "UserPassword is not configured");
-
-            var login = new LoginPage(_driver!);
-            login.open(_settings.BaseUrl);
-            login.SignIn(_settings.UserEmail!, _settings.UserPassword!);
-
-            Assert.That(new HomePage(_driver!).IsSignedIn, Is.True, "Sign-in failed");
         }
 
         [Test]
@@ -77,7 +67,7 @@ namespace EnterpriseAutomation.Tests.Tests.UI
         [Test]
         public void PublishArticle_WhenSignedIn_ShowsTitle()
         {
-            SignIn();
+            new AuthWorkflow(_driver, _settings).SignIn();
 
             var editor = new NewArticlePage(_driver!);
             editor.Open(_settings.BaseUrl);
