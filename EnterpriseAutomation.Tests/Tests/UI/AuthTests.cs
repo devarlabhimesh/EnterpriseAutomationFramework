@@ -1,10 +1,7 @@
 ﻿using EnterpriseAutomation.Framework.Pages;
 using EnterpriseAutomation.Tests.UI;
 using OpenQA.Selenium;
-using System;
-using System.Collections.Generic;
-using System.Runtime;
-using System.Text;
+
 
 namespace EnterpriseAutomation.Tests.Tests.UI
 {
@@ -12,13 +9,22 @@ namespace EnterpriseAutomation.Tests.Tests.UI
     public class AuthTests : UiTestBase
     {
         [Category("Regression")]
-        [Test]
-        public void Login_WithUnknownUser_ShowsErrorMessage()
+        private static IEnumerable<TestCaseData> InvalidLogins()
         {
-            var signInPage = new LoginPage(Driver);
-            signInPage.open("https://demo.realworld.show/");
-            signInPage.SignIn("bhimesh@example.com", "wrongpassword");
-            Assert.That(signInPage.GetErrorMessage(), Is.Not.Empty);
+            yield return new TestCaseData("nobody-91827@example.com", "wrong-password")
+                .SetArgDisplayNames("UnknownEmail");
+            yield return new TestCaseData("nobody+tag-91827@example.com", "P@ss w0rd!#")
+                .SetArgDisplayNames("SpecialCharacters");
+        }
+
+        [TestCaseSource(nameof(InvalidLogins))]
+        public void Login_WithInvalidCredentials_ShowsError(string email, string password)
+        {
+            var page = new LoginPage(Driver);
+            page.open(Settings.BaseUrl);
+            page.SignIn(email, password);
+
+            Assert.That(page.GetErrorMessage(), Is.Not.Empty);
         }
 
         [Category("Smoke")]
