@@ -1,8 +1,9 @@
 ﻿using EnterpriseAutomation.Framework.Pages;
 using EnterpriseAutomation.Framework.Workflows;
-using NUnit.Framework;
+using EnterpriseAutomation.Tests.UI;
 
-namespace EnterpriseAutomation.Tests.UI;
+
+namespace EnterpriseAutomation.Tests.Tests.UI;
 
 [Category("Regression")]
 public class ArticleTests : UiTestBase
