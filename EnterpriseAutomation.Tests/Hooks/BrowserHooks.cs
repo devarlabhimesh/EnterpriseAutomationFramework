@@ -7,7 +7,7 @@ using Reqnroll.BoDi;
 namespace EnterpriseAutomation.Tests.Hooks;
 
 [Binding]
-public sealed class BrowserHooks(IObjectContainer container)
+public sealed class BrowserHooks(IObjectContainer container, ScenarioContext scenario)
 {
     private IWebDriver? _driver;
 
@@ -20,6 +20,17 @@ public sealed class BrowserHooks(IObjectContainer container)
 
         container.RegisterInstanceAs(settings);
         container.RegisterInstanceAs<IWebDriver>(_driver);
+    }
+
+    [AfterScenario(Order = 1)]
+    public void CaptureFailure()
+    {
+        if (scenario.TestError is null || _driver is not ITakesScreenshot camera) return;
+
+        var path = Path.Combine(TestContext.CurrentContext.WorkDirectory,
+            $"failure-{Guid.NewGuid():N}.png");
+        camera.GetScreenshot().SaveAsFile(path);
+        TestContext.AddTestAttachment(path);
     }
 
     [AfterScenario]

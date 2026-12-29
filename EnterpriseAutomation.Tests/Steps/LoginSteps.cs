@@ -17,5 +17,5 @@ public sealed class LoginSteps(IWebDriver driver, TestSettings settings)
     public void LogIn(string email, string password) => _loginPage.SignIn(email, password);
 
     [Then("I should see a login error message")]
-    public void VerifyError() => Assert.That(_loginPage.GetErrorMessage(), Is.Not.Empty);
+    public void VerifyError() => Assert.That(_loginPage.GetErrorMessage(), Does.Contain("credentials invalid"));
 }

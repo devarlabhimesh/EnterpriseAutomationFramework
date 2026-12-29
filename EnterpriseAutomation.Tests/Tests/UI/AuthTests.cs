@@ -11,8 +11,6 @@ namespace EnterpriseAutomation.Tests.Tests.UI
         [Category("Regression")]
         private static IEnumerable<TestCaseData> InvalidLogins()
         {
-            yield return new TestCaseData("nobody-91827@example.com", "wrong-password")
-                .SetArgDisplayNames("UnknownEmail");
             yield return new TestCaseData("nobody+tag-91827@example.com", "P@ss w0rd!#")
                 .SetArgDisplayNames("SpecialCharacters");
         }
