@@ -6,6 +6,7 @@ namespace EnterpriseAutomation.Framework.Configuration
     public class TestSettings
     {
         public string BaseUrl { get; init; } = "";
+        public string ApiUrl { get; init; } = "";
         public bool Headless { get; init; }
         public BrowserType Browser { get; init; } = BrowserType.Chrome;
         public string RemoteUrl { get; init; }

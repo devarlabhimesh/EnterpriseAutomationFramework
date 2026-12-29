@@ -20,4 +20,5 @@ public class ArticleTests : UiTestBase
 
         Assert.That(new ArticlePage(Driver).GetTitle(), Is.EqualTo(title));
     }
+
 }
