@@ -1,4 +1,5 @@
-﻿using EnterpriseAutomation.Framework.Configuration;
+﻿using EnterpriseAutomation.Framework.API;
+using EnterpriseAutomation.Framework.Configuration;
 using RestSharp;
 using System;
 using System.Collections.Generic;
@@ -39,11 +40,7 @@ namespace EnterpriseAutomation.Tests.Tests.API
             using var client = new RestClient(settings.ApiUrl);
 
             // 1. Log in and take the token
-            var login = new RestRequest("users/login", Method.Post);
-            login.AddJsonBody(new { user = new { email = settings.UserEmail, password = settings.UserPassword } });
-            var loginResponse = await client.ExecuteAsync(login);
-            var token = JsonDocument.Parse(loginResponse.Content!)
-                .RootElement.GetProperty("user").GetProperty("token").GetString();
+            var token = await ApiHelper.GetTokenAsync(client, settings);
             var auth = $"Token {token}";
 
             // 2. Create

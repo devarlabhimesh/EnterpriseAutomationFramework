@@ -1,4 +1,5 @@
-﻿using EnterpriseAutomation.Framework.Pages;
+﻿using EnterpriseAutomation.Framework.API;
+using EnterpriseAutomation.Framework.Pages;
 using EnterpriseAutomation.Framework.Workflows;
 using EnterpriseAutomation.Tests.UI;
 using RestSharp;
@@ -15,11 +16,7 @@ public class ArticleUiApiTests : UiTestBase
         using var client = new RestClient(Settings.ApiUrl);
 
         // Arrange: log in and create the article by API
-        var login = new RestRequest("users/login", Method.Post);
-        login.AddJsonBody(new { user = new { email = Settings.UserEmail, password = Settings.UserPassword } });
-        var loginResponse = await client.ExecuteAsync(login);
-        var token = JsonDocument.Parse(loginResponse.Content!)
-            .RootElement.GetProperty("user").GetProperty("token").GetString();
+        var token = await ApiHelper.GetTokenAsync(client, Settings);
 
         var title = $"Mixed article {Guid.NewGuid():N}";
         var create = new RestRequest("articles", Method.Post);
