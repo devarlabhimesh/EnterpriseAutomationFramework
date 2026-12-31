@@ -5,10 +5,10 @@ using OpenQA.Selenium;
 
 namespace EnterpriseAutomation.Tests.Tests.UI
 {
-    
+    [Category("Regression")]
     public class AuthTests : UiTestBase
     {
-        [Category("Regression")]
+        
         private static IEnumerable<TestCaseData> InvalidLogins()
         {
             yield return new TestCaseData("nobody+tag-91827@example.com", "P@ss w0rd!#")

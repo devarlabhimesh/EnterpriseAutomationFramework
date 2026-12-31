@@ -32,7 +32,7 @@ namespace EnterpriseAutomation.Framework.Drivers
         private static ChromeOptions BuildChrome(bool headless = false)
         {
             var options = new ChromeOptions();
-            options.AddArgument("--start-maximized");
+            options.AddArgument("--window-size=1920,1080");
             if (headless)
             {
                 options.AddArgument("--headless");
@@ -42,7 +42,7 @@ namespace EnterpriseAutomation.Framework.Drivers
         private static EdgeOptions BuildEdge(bool headless = false)
         {
             var options = new EdgeOptions();
-            options.AddArgument("--start-maximized");
+            options.AddArgument("--window-size=1920,1080");
             if (headless)
             {
                 options.AddArgument("--headless");
@@ -52,7 +52,8 @@ namespace EnterpriseAutomation.Framework.Drivers
         private static FirefoxOptions BuildFirefox(bool headless = false)
         {
             var options = new FirefoxOptions();
-            options.AddArgument("--start-maximized");
+            options.AddArgument("--width=1920");
+            options.AddArgument("--height=1080");
             if (headless)
             {
                 options.AddArgument("--headless");
