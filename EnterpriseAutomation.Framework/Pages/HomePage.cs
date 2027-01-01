@@ -7,6 +7,6 @@ namespace EnterpriseAutomation.Framework.Pages
 {
     public class HomePage(IWebDriver driver) : BasePage(driver)
     {
-        public bool IsSignedIn => new NavBar(driver).IsSignedIn;
+        public bool IsSignedIn => new NavBar(Driver).IsSignedIn;
     }
 }

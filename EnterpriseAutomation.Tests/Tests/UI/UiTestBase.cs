@@ -1,7 +1,8 @@
 ﻿using EnterpriseAutomation.Framework.Configuration;
 using EnterpriseAutomation.Framework.Drivers;
-using NUnit.Framework.Interfaces;
+using EnterpriseAutomation.Tests.Support;
 using NUnit.Framework;
+using NUnit.Framework.Interfaces;
 using OpenQA.Selenium;
 
 namespace EnterpriseAutomation.Tests.UI;
@@ -19,16 +20,14 @@ public abstract class UiTestBase
     [TearDown]
     public void CloseBrowser()
     {
-        var failed = TestContext.CurrentContext.Result.Outcome.Status == TestStatus.Failed;
-
-        if (failed && Driver is ITakesScreenshot camera)
+        try
         {
-            var path = Path.Combine(TestContext.CurrentContext.WorkDirectory,
-                $"failure-{Guid.NewGuid():N}.png");
-            camera.GetScreenshot().SaveAsFile(path);
-            TestContext.AddTestAttachment(path);
+            if (TestContext.CurrentContext.Result.Outcome.Status == TestStatus.Failed && Driver is not null)
+                FailureEvidence.Save(Driver);
         }
-
-        Driver?.Dispose();
+        finally
+        {
+            Driver?.Dispose();
+        }
     }
 }

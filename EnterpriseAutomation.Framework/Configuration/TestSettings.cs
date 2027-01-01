@@ -8,8 +8,9 @@ namespace EnterpriseAutomation.Framework.Configuration
         public string BaseUrl { get; init; } = "";
         public string ApiUrl { get; init; } = "";
         public bool Headless { get; init; }
+        public int TimeoutSeconds { get; init; } = 30;
         public BrowserType Browser { get; init; } = BrowserType.Chrome;
-        public string RemoteUrl { get; init; }
+        public string? RemoteUrl { get; init; }
         public string? UserEmail { get; init; }
         public string? UserPassword { get; init; }
         public static TestSettings Load()

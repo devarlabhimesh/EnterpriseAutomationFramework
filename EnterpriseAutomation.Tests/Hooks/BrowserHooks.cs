@@ -1,5 +1,6 @@
 ﻿using EnterpriseAutomation.Framework.Configuration;
 using EnterpriseAutomation.Framework.Drivers;
+using EnterpriseAutomation.Tests.Support;
 using OpenQA.Selenium;
 using Reqnroll;
 using Reqnroll.BoDi;
@@ -25,12 +26,8 @@ public sealed class BrowserHooks(IObjectContainer container, ScenarioContext sce
     [AfterScenario(Order = 1)]
     public void CaptureFailure()
     {
-        if (scenario.TestError is null || _driver is not ITakesScreenshot camera) return;
-
-        var path = Path.Combine(TestContext.CurrentContext.WorkDirectory,
-            $"failure-{Guid.NewGuid():N}.png");
-        camera.GetScreenshot().SaveAsFile(path);
-        TestContext.AddTestAttachment(path);
+        if (scenario.TestError is not null && _driver is not null)
+            FailureEvidence.Save(_driver);
     }
 
     [AfterScenario]

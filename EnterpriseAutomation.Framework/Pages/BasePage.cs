@@ -1,4 +1,5 @@
-﻿using OpenQA.Selenium;
+﻿using EnterpriseAutomation.Framework.Configuration;
+using OpenQA.Selenium;
 using OpenQA.Selenium.Support.UI;
 using System;
 
@@ -6,7 +7,7 @@ namespace EnterpriseAutomation.Framework.Pages
 {
     public abstract class BasePage(IWebDriver driver)
     {
-        private readonly WebDriverWait _wait = new(driver, TimeSpan.FromSeconds(10));
+        private readonly WebDriverWait _wait = new(driver, TimeSpan.FromSeconds(TestSettings.Load().TimeoutSeconds));
         protected IWebDriver Driver { get; } = driver;
 
         protected void Visit(string baseUrl, string path)

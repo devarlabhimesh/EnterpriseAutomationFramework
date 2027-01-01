@@ -26,9 +26,9 @@ pipeline {
     }
 
     post {
-        always {
-            mstest testResultsFile: 'TestResults/*.trx'
-            archiveArtifacts artifacts: 'TestResults/**, **/failure-*.png', allowEmptyArchive: true
-        }
+    always {
+        archiveArtifacts artifacts: 'TestResults/**, **/failure-*', allowEmptyArchive: true
+        mstest testResultsFile: 'TestResults/*.trx'
     }
+   }
 }
